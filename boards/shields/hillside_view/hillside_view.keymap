@@ -17,10 +17,6 @@
     quick-release;
 };
 
-&nice_view {
-  spi-max-frequency = <250000>;
-};
-
 / {
     conditional_layers {
         compatible = "zmk,conditional-layers";
