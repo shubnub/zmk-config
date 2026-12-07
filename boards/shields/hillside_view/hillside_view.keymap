@@ -75,11 +75,22 @@
         default_layer {
             display-name = "Default";
             bindings = <
-    &ht GRAVE TAB  &ht N1 Q     &ht N2 W     &ht N3 E     &ht N4 R        &ht N5 T        &ht N6 Y    &ht N7 U        &ht N8 I     &ht N9 O     &ht N0 P        &kp PIPE
-    &kp ESC        &ht LCTRL A  &ht LALT S   &ht LGUI D   &htb LSHIFT F   &kp G           &kp H       &htb LSHIFT J   &ht LGUI K   &ht LALT L   &ht LCTRL SEMI  &kp SQT
-    &sk LSHFT      &kp Z        &kp X        &kp C        &kp V           &kp B           &kp N       &kp M           &kp COMMA    &kp DOT      &kp FSLH        &sk RSHFT
-                                                           &kp END                                                      &kp C_PP
-                                 &kp LGUI     &kp SPACE    &lq SYM BSPC    &sk LEFT_ALT                 &sk RIGHT_ALT   &lq NUM DEL  &kp RET      &kp RGUI
+//    ┌─────────┬────────────┬────────────┬────────────┬──────────────┬─────────┐   ┌─────────┬─────────────┬────────────┬────────────┬────────────┬───────┐
+//    │ &ht ` = │  &ht 1 B   │  &ht 2 L   │  &ht 3 D   │   &ht 4 W    │ &ht 5 Z │   │ &ht 6 ' │   &ht 7 F   │  &ht 8 O   │  &ht 9 U   │  &ht 0 J   │   \   │
+//    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────────┤   ├─────────┼─────────────┼────────────┼────────────┼────────────┼───────┤
+//    │   esc   │ &ht lctl N │ &ht lalt R │ &ht lgui T │ &htb lsft S  │    G    │   │    Y    │ &htb lsft H │ &ht lgui A │ &ht lalt E │ &ht lctl I │   ,   │
+//    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────────┤   ├─────────┼─────────────┼────────────┼────────────┼────────────┼───────┤
+//    │  &sk [  │     Q      │     X      │     M      │      C       │    V    │   │    N    │      M      │     K      │     P      │     .      │ &sk - │
+//    └─────────┴────────────┴────────────┴────────────┼──────────────┼─────────┘   └─────────┼─────────────┼────────────┴────────────┴────────────┴───────┘
+//                                                     │      /       │                       │      ]      │
+//                           ┌────────────┬────────────┼──────────────┼─────────┐   ┌─────────┼─────────────┼────────────┬────────────┐
+//                           │    lgui    │    spc     │ &lq SYM bspc │ &sk tab │   │ &sk ent │ &lq NUM spc │    rctl    │    rgui    │
+//                           └────────────┴────────────┴──────────────┴─────────┘   └─────────┴─────────────┴────────────┴────────────┘
+  &ht GRAVE EQUAL    &ht N1 B      &ht N2 L     &ht N3 D     &ht N4 W        &ht N5 Z       &ht N6 SINGLE_QUOTE   &ht N7 F            &ht N8 O     &ht N9 U     &ht N0 J      &kp BACKSLASH
+  &kp ESC            &ht LCTRL N   &ht LALT R   &ht LGUI T   &htb LSHIFT S   &kp G          &kp Y                 &htb LSHIFT H       &ht LGUI A   &ht LALT E   &ht LCTRL I   &kp COMMA
+  &sk LEFT_BRACKET   &kp Q         &kp X        &kp M        &kp C           &kp V          &kp N                 &kp M               &kp K        &kp P        &kp PERIOD    &sk MINUS
+                                                             &kp SLASH                                            &kp RIGHT_BRACKET
+                                   &kp LGUI     &kp SPACE    &lq SYM BSPC    &sk TAB        &sk ENTER             &lq NUM SPACE       &kp RCTRL    &kp RGUI
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PG_DN &inc_dec_kp C_VOL_UP C_VOL_DN>;
@@ -88,11 +99,22 @@
         sym_layer {
             display-name = "Symbols";
             bindings = <
-    &trans   &kp EXCL   &kp AT     &kp HASH   &kp DLLR   &kp PRCNT       &kp CARET   &kp AMPS   &kp KP_MULTIPLY    &kp LPAR   &kp RPAR   &kp BSPC
-    &trans   &trans     &trans     &trans     &trans     &trans          &kp MINUS   &kp EQUAL  &kp LBKT           &kp RBKT   &kp BSLH   &kp GRAVE
-    &trans   &trans     &trans     &trans     &trans     &trans          &kp UNDER   &kp PLUS   &kp LBRC           &kp RBRC   &kp PIPE   &kp TILDE
-                                               &kp END                                                               &kp C_PP
-                        &trans     &trans     &trans     &trans                        &trans     &trans             &trans     &trans
+//    ┌─────┬─────┬─────┬─────┬─────┬─────┐   ┌─────┬──────┬──────┬─────┬───┬──────┐
+//    │     │  !  │  @  │  #  │  $  │  %  │   │  ^  │  &   │ kp_* │  (  │ ) │ bspc │
+//    ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼──────┼──────┼─────┼───┼──────┤
+//    │     │     │     │     │     │     │   │  -  │  =   │  [   │  ]  │ \ │  `   │
+//    ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼──────┼──────┼─────┼───┼──────┤
+//    │     │     │     │     │     │     │   │  _  │  +   │  {   │  }  │ | │  ~   │
+//    └─────┴─────┴─────┴─────┼─────┼─────┘   └─────┼──────┼──────┴─────┴───┴──────┘
+//                            │ end │               │ play │
+//                ┌─────┬─────┼─────┼─────┐   ┌─────┼──────┼──────┬─────┐
+//                │     │     │     │     │   │     │      │      │     │
+//                └─────┴─────┴─────┴─────┘   └─────┴──────┴──────┴─────┘
+  &trans   &kp EXCL   &kp AT   &kp HASH   &kp DLLR   &kp PRCNT       &kp CARET   &kp AMPS    &kp KP_MULTIPLY   &kp LPAR   &kp RPAR   &kp BSPC
+  &trans   &trans     &trans   &trans     &trans     &trans          &kp MINUS   &kp EQUAL   &kp LBKT          &kp RBKT   &kp BSLH   &kp GRAVE
+  &trans   &trans     &trans   &trans     &trans     &trans          &kp UNDER   &kp PLUS    &kp LBRC          &kp RBRC   &kp PIPE   &kp TILDE
+                                          &kp END                                &kp C_PP
+                      &trans   &trans     &trans     &trans          &trans      &trans      &trans            &trans
             >;
 
             sensor-bindings = <&inc_dec_kp UP DOWN &inc_dec_kp C_NEXT C_PREV>;
@@ -101,11 +123,22 @@
         num_layer {
             display-name = "Numbers";
             bindings = <
-    &kp TAB  &ht F1 N1    &ht F2 N2    &ht F3 N3    &ht F4 N4    &ht F5 N5        &ht F6 N6  &ht F7 N7  &ht F8 N8  &ht F9 N9   &ht F10 N0    &trans
-    &trans   &trans       &trans       &trans       &trans       &trans           &kp LEFT   &kp DOWN   &kp UP     &kp RIGHT   &trans        &trans
-    &trans   &trans       &trans       &trans       &trans       &trans           &kp HOME   &kp PG_DN  &kp PG_UP  &kp END     &trans        &trans
-                                                     &trans                                                          &trans
-                          &trans       &trans       &trans       &trans                        &trans     &trans     &trans      &trans
+//    ┌─────┬──────────┬──────────┬──────────┬──────────┬──────────┐   ┌──────────┬──────────┬──────────┬──────────┬───────────┬─────┐
+//    │ tab │ &ht f1 1 │ &ht f2 2 │ &ht f3 3 │ &ht f4 4 │ &ht f5 5 │   │ &ht f6 6 │ &ht f7 7 │ &ht f8 8 │ &ht f9 9 │ &ht f10 0 │     │
+//    ├─────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼───────────┼─────┤
+//    │     │          │          │          │          │          │   │   left   │   down   │    up    │   rght   │           │     │
+//    ├─────┼──────────┼──────────┼──────────┼──────────┼──────────┤   ├──────────┼──────────┼──────────┼──────────┼───────────┼─────┤
+//    │     │          │          │          │          │          │   │   home   │   pgdn   │   pgup   │   end    │           │     │
+//    └─────┴──────────┴──────────┴──────────┼──────────┼──────────┘   └──────────┼──────────┼──────────┴──────────┴───────────┴─────┘
+//                                           │          │                         │          │
+//                     ┌──────────┬──────────┼──────────┼──────────┐   ┌──────────┼──────────┼──────────┬──────────┐
+//                     │          │          │          │          │   │          │          │          │          │
+//                     └──────────┴──────────┴──────────┴──────────┘   └──────────┴──────────┴──────────┴──────────┘
+  &kp TAB   &ht F1 N1   &ht F2 N2   &ht F3 N3   &ht F4 N4   &ht F5 N5       &ht F6 N6   &ht F7 N7   &ht F8 N8   &ht F9 N9   &ht F10 N0   &trans
+  &trans    &trans      &trans      &trans      &trans      &trans          &kp LEFT    &kp DOWN    &kp UP      &kp RIGHT   &trans       &trans
+  &trans    &trans      &trans      &trans      &trans      &trans          &kp HOME    &kp PG_DN   &kp PG_UP   &kp END     &trans       &trans
+                                                &trans                                  &trans
+                        &trans      &trans      &trans      &trans          &trans      &trans      &trans      &trans
             >;
 
             sensor-bindings = <&inc_dec_kp HOME END &inc_dec_kp C_NEXT C_PREV>;
@@ -114,15 +147,28 @@
         adj_layer {
             display-name = "Adjust";
             bindings = <
-    &bootloader   &trans         &trans         &trans         &trans         &trans             &out OUT_TOG     &trans   &trans     &trans         &trans       &bootloader
-    &sys_reset    &trans         &trans         &trans         &trans         &trans             &studio_unlock   &trans   &trans     &trans         &trans       &sys_reset
-    &bt BT_CLR    &bt BT_SEL 0   &bt BT_SEL 1   &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4       &kp C_PREV       &kp C_PP &kp C_NEXT &kp C_VOL_UP   &kp C_MUTE   &kp C_VOL_DN
-                                                                 &trans                                                      &trans
-                                  &ext_power EP_TOG &trans      &trans         &trans                               &trans   &trans     &trans         &trans
+//    ┌────────────┬──────────┬───────────┬──────────┬──────────┬──────────┐   ┌────────────────┬──────┬──────┬──────┬──────┬────────────┐
+//    │    boot    │          │           │          │          │          │   │    out_ tog    │      │      │      │      │    boot    │
+//    ├────────────┼──────────┼───────────┼──────────┼──────────┼──────────┤   ├────────────────┼──────┼──────┼──────┼──────┼────────────┤
+//    │ &sys_reset │          │           │          │          │          │   │ &studio_unlock │      │      │      │      │ &sys_reset │
+//    ├────────────┼──────────┼───────────┼──────────┼──────────┼──────────┤   ├────────────────┼──────┼──────┼──────┼──────┼────────────┤
+//    │   bt_clr   │ bt_sel 0 │ bt_sel 1  │ bt_sel 2 │ bt_sel 3 │ bt_sel 4 │   │      prev      │ play │ next │ volu │ mute │    vold    │
+//    └────────────┴──────────┴───────────┴──────────┼──────────┼──────────┘   └────────────────┼──────┼──────┴──────┴──────┴────────────┘
+//                                                   │          │                               │      │
+//                            ┌───────────┬──────────┼──────────┼──────────┐   ┌────────────────┼──────┼──────┬──────┐
+//                            │ epwr_ tog │          │          │          │   │                │      │      │      │
+//                            └───────────┴──────────┴──────────┴──────────┘   └────────────────┴──────┴──────┴──────┘
+  &bootloader   &trans         &trans              &trans         &trans         &trans             &out OUT_TOG     &trans     &trans       &trans         &trans       &bootloader
+  &sys_reset    &trans         &trans              &trans         &trans         &trans             &studio_unlock   &trans     &trans       &trans         &trans       &sys_reset
+  &bt BT_CLR    &bt BT_SEL 0   &bt BT_SEL 1        &bt BT_SEL 2   &bt BT_SEL 3   &bt BT_SEL 4       &kp C_PREV       &kp C_PP   &kp C_NEXT   &kp C_VOL_UP   &kp C_MUTE   &kp C_VOL_DN
+                                                                  &trans                                             &trans
+                               &ext_power EP_TOG   &trans         &trans         &trans             &trans           &trans     &trans       &trans
             >;
 
             // F15 and F14 are brightness controls for macOS
+
             sensor-bindings = <&inc_dec_kp F15 F14 &inc_dec_kp PG_UP PG_DN>;
         };
     };
 };
+
