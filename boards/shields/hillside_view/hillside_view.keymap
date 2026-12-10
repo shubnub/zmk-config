@@ -80,17 +80,17 @@
 //    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────────┤   ├─────────┼─────────────┼────────────┼────────────┼────────────┼───────┤
 //    │   esc   │ &ht lctl N │ &ht lalt R │ &ht lgui T │ &htb lsft S  │    G    │   │    Y    │ &htb lsft H │ &ht lgui A │ &ht lalt E │ &ht lctl I │   ,   │
 //    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────────┤   ├─────────┼─────────────┼────────────┼────────────┼────────────┼───────┤
-//    │  &sk [  │     Q      │     X      │     M      │      C       │    V    │   │    N    │      M      │     K      │     P      │     .      │ &sk - │
+//    │  &sk [  │     Q      │     X      │     M      │      C       │    V    │   │    K    │      P      │     .      │   &sk -    │     /      │ &sp ] │
 //    └─────────┴────────────┴────────────┴────────────┼──────────────┼─────────┘   └─────────┼─────────────┼────────────┴────────────┴────────────┴───────┘
-//                                                     │      /       │                       │      ]      │
+//                                                     │      [       │                       │      ]      │
 //                           ┌────────────┬────────────┼──────────────┼─────────┐   ┌─────────┼─────────────┼────────────┬────────────┐
 //                           │    lgui    │    spc     │ &lq SYM bspc │ &sk tab │   │ &sk ent │ &lq NUM spc │    rctl    │    rgui    │
 //                           └────────────┴────────────┴──────────────┴─────────┘   └─────────┴─────────────┴────────────┴────────────┘
-  &ht GRAVE EQUAL    &ht N1 B      &ht N2 L     &ht N3 D     &ht N4 W        &ht N5 Z       &ht N6 SINGLE_QUOTE   &ht N7 F            &ht N8 O     &ht N9 U     &ht N0 J      &kp BACKSLASH
-  &kp ESC            &ht LCTRL N   &ht LALT R   &ht LGUI T   &htb LSHIFT S   &kp G          &kp Y                 &htb LSHIFT H       &ht LGUI A   &ht LALT E   &ht LCTRL I   &kp COMMA
-  &sk LEFT_BRACKET   &kp Q         &kp X        &kp M        &kp C           &kp V          &kp N                 &kp M               &kp K        &kp P        &kp PERIOD    &sk MINUS
-                                                             &kp SLASH                                            &kp RIGHT_BRACKET
-                                   &kp LGUI     &kp SPACE    &lq SYM BSPC    &sk TAB        &sk ENTER             &lq NUM SPACE       &kp RCTRL    &kp RGUI
+  &ht GRAVE EQUAL    &ht N1 B      &ht N2 L     &ht N3 D     &ht N4 W           &ht N5 Z       &ht N6 SINGLE_QUOTE   &ht N7 F            &ht N8 O     &ht N9 U     &ht N0 J      &kp BACKSLASH
+  &kp ESC            &ht LCTRL N   &ht LALT R   &ht LGUI T   &htb LSHIFT S      &kp G          &kp Y                 &htb LSHIFT H       &ht LGUI A   &ht LALT E   &ht LCTRL I   &kp COMMA
+  &sk LEFT_BRACKET   &kp Q         &kp X        &kp M        &kp C              &kp V          &kp K                 &kp P               &kp PERIOD   &sk MINUS    &kp SLASH     &sp RIGHT_BRACKET
+                                                             &kp LEFT_BRACKET                                        &kp RIGHT_BRACKET
+                                   &kp LGUI     &kp SPACE    &lq SYM BSPC       &sk TAB        &sk ENTER             &lq NUM SPACE       &kp RCTRL    &kp RGUI
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PG_DN &inc_dec_kp C_VOL_UP C_VOL_DN>;
