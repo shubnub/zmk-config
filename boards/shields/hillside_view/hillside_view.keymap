@@ -31,15 +31,40 @@
         compatible = "zmk,combos";
 
         caps {
-            timeout-ms = <50>;
-            key-positions = <17 18>;  // G and Y (home row shifts)
-            bindings = <&caps_word>;
+          timeout-ms = <50>;
+          require-prior-idle-ms = <125>;
+          key-positions = <17 18>;  // G and Y
+          bindings = <&caps_word>;
         };
 
-        /* enter { */
-        /*   key-positions = <7 8>; // F and O  */
-        /*   bindings = <&kp ENTER>; */
-        /* }; */
+        enter {
+          timeout-ms = <50>;
+          require-prior-idle-ms = <125>;
+          key-positions = <7 8>; // F and O
+          bindings = <&kp ENTER>;
+          layers = <DEF>;
+        };
+
+        cut {
+          timeout-ms = <50>;
+          require-prior-idle-ms = <125>;
+          key-positions = <2 14>; // L and R
+          bindings = <&kp LG(X)>;
+        };
+
+        copy {
+          timeout-ms = <50>;
+          require-prior-idle-ms = <125>;
+          key-positions = <3 15>; // D and T
+          bindings = <&kp LG(C)>;
+        };
+
+        paste {
+          timeout-ms = <50>;
+          require-prior-idle-ms = <125>;
+          key-positions = <4 16>; // W and S
+          bindings = <&kp LG(V)>;
+        };
     };
 
     behaviors {
@@ -81,7 +106,7 @@
             display-name = "Default";
             bindings = <
 //    ┌─────────┬────────────┬────────────┬────────────┬──────────────┬─────┐   ┌─────────┬─────────────┬────────────┬────────────┬────────────┬─────────┐
-//    │ &ht ` = │     B      │     L      │     D      │      W       │  Z  │   │ &ht ' _ │      F      │     O      │     U      │     J      │ &ht | \ │
+//    │ &ht ` = │     B      │     L      │     D      │      W       │  Z  │   │ &ht _ ' │      F      │     O      │     U      │     J      │ &ht | \ │
 //    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────┤   ├─────────┼─────────────┼────────────┼────────────┼────────────┼─────────┤
 //    │   esc   │ &ht lctl N │ &ht lalt R │ &ht lgui T │ &htb lsft S  │  G  │   │    Y    │ &htb lsft H │ &ht lgui A │ &ht lalt E │ &ht lctl I │ &ht ? , │
 //    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────┤   ├─────────┼─────────────┼────────────┼────────────┼────────────┼─────────┤
@@ -91,7 +116,7 @@
 //                           ┌────────────┬────────────┼──────────────┼─────┐   ┌─────────┼─────────────┼────────────┬────────────┐
 //                           │    lgui    │    spc     │ &lq SYM bspc │ tab │   │   ent   │ &lq NUM spc │    rctl    │    rgui    │
 //                           └────────────┴────────────┴──────────────┴─────┘   └─────────┴─────────────┴────────────┴────────────┘
-  &ht GRAVE EQUAL    &kp B         &kp L        &kp D        &kp W              &kp Z         &ht SINGLE_QUOTE UNDER   &kp F               &kp O           &kp U           &kp J          &ht PIPE BACKSLASH
+  &ht GRAVE EQUAL    &kp B         &kp L        &kp D        &kp W              &kp Z         &ht UNDER SINGLE_QUOTE   &kp F               &kp O           &kp U           &kp J          &ht PIPE BACKSLASH
   &kp ESC            &ht LCTRL N   &ht LALT R   &ht LGUI T   &htb LSHIFT S      &kp G         &kp Y                    &htb LSHIFT H       &ht LGUI A      &ht LALT E      &ht LCTRL I    &ht QMARK COMMA
   &kp LEFT_BRACKET   &kp Q         &kp X        &kp M        &kp C              &kp V         &kp K                    &kp P               &ht GT PERIOD   &ht DQT MINUS   &ht LT SLASH   &kp RIGHT_BRACKET
                                                              &kp LEFT_BRACKET                                          &kp RIGHT_BRACKET
@@ -128,22 +153,22 @@
         num_layer {
             display-name = "Numbers";
             bindings = <
-//    ┌─────┬──────────┬───┬─────┬─────┬──────────┐   ┌──────────┬──────────┬──────┬──────┬───────────┬─────┐
-//    │ tab │ &ht f1 1 │ 1 │  2  │  3  │ &ht f5 5 │   │ &ht f6 6 │ &ht f7 7 │  up  │ end  │ &ht f10 0 │     │
-//    ├─────┼──────────┼───┼─────┼─────┼──────────┤   ├──────────┼──────────┼──────┼──────┼───────────┼─────┤
-//    │     │          │ 4 │  5  │  6  │          │   │   pgup   │   left   │ down │ rght │           │     │
-//    ├─────┼──────────┼───┼─────┼─────┼──────────┤   ├──────────┼──────────┼──────┼──────┼───────────┼─────┤
-//    │     │          │ 7 │  8  │  9  │          │   │   pgdn   │          │      │      │           │     │
-//    └─────┴──────────┴───┴─────┼─────┼──────────┘   └──────────┼──────────┼──────┴──────┴───────────┴─────┘
-//                               │     │                         │          │
-//                     ┌───┬─────┼─────┼──────────┐   ┌──────────┼──────────┼──────┬──────┐
-//                     │ 0 │     │     │          │   │          │          │      │      │
-//                     └───┴─────┴─────┴──────────┘   └──────────┴──────────┴──────┴──────┘
-  &kp TAB   &ht F1 N1   &kp N1   &kp N2   &kp N3   &ht F5 N5       &ht F6 N6   &ht F7 N7   &kp UP     &kp END     &ht F10 N0   &trans
-  &trans    &trans      &kp N4   &kp N5   &kp N6   &trans          &kp PG_UP   &kp LEFT    &kp DOWN   &kp RIGHT   &trans       &trans
-  &trans    &trans      &kp N7   &kp N8   &kp N9   &trans          &kp PG_DN   &trans      &trans     &trans      &trans       &trans
+//    ┌─────┬──────────┬───┬─────┬─────┬──────────┐   ┌──────────┬─────────────────┬───────────┬──────┬───────────┬─────┐
+//    │ tab │ &ht f1 1 │ 1 │  2  │  3  │ &ht f5 5 │   │ &ht f6 6 │    &ht f7 7     │    up     │ end  │ &ht f10 0 │     │
+//    ├─────┼──────────┼───┼─────┼─────┼──────────┤   ├──────────┼─────────────────┼───────────┼──────┼───────────┼─────┤
+//    │     │          │ 4 │  5  │  6  │          │   │   pgup   │      left       │   down    │ rght │           │     │
+//    ├─────┼──────────┼───┼─────┼─────┼──────────┤   ├──────────┼─────────────────┼───────────┼──────┼───────────┼─────┤
+//    │     │          │ 7 │  8  │  9  │          │   │   pgdn   │ rctl(rsft(tab)) │ rctl(tab) │      │           │     │
+//    └─────┴──────────┴───┴─────┼─────┼──────────┘   └──────────┼─────────────────┼───────────┴──────┴───────────┴─────┘
+//                               │     │                         │                 │
+//                     ┌───┬─────┼─────┼──────────┐   ┌──────────┼─────────────────┼───────────┬──────┐
+//                     │ 0 │     │     │          │   │          │                 │           │      │
+//                     └───┴─────┴─────┴──────────┘   └──────────┴─────────────────┴───────────┴──────┘
+  &kp TAB   &ht F1 N1   &kp N1   &kp N2   &kp N3   &ht F5 N5       &ht F6 N6   &ht F7 N7         &kp UP        &kp END     &ht F10 N0   &trans
+  &trans    &trans      &kp N4   &kp N5   &kp N6   &trans          &kp PG_UP   &kp LEFT          &kp DOWN      &kp RIGHT   &trans       &trans
+  &trans    &trans      &kp N7   &kp N8   &kp N9   &trans          &kp PG_DN   &kp RC(RS(TAB))   &kp RC(TAB)   &trans      &trans       &trans
                                           &trans                               &trans
-                        &kp N0   &trans   &trans   &trans          &trans      &trans      &trans     &trans
+                        &kp N0   &trans   &trans   &trans          &trans      &trans            &trans        &trans
             >;
 
             sensor-bindings = <&inc_dec_kp HOME END &inc_dec_kp C_NEXT C_PREV>;
