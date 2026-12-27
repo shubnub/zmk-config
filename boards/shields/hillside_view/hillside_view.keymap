@@ -78,7 +78,7 @@
           require-prior-idle-ms = <125>;
           key-positions = <39 44>;
           bindings = <&kp RC(RS(N4))>;
-        }
+        };
     };
 
     behaviors {
