@@ -106,7 +106,7 @@
             display-name = "Default";
             bindings = <
 //    ┌─────────┬────────────┬────────────┬────────────┬──────────────┬─────┐   ┌─────────┬─────────────┬────────────┬────────────┬────────────┬─────────┐
-//    │ &ht ` = │     B      │     L      │     D      │      W       │  Z  │   │ &ht _ ' │      F      │     O      │     U      │     J      │ &ht | \ │
+//    │ &ht ` = │     B      │     L      │     D      │      W       │  Z  │   │ &ht _ ' │      F      │     O      │     U      │     J      │    ;    │
 //    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────┤   ├─────────┼─────────────┼────────────┼────────────┼────────────┼─────────┤
 //    │   esc   │ &ht lctl N │ &ht lalt R │ &ht lgui T │ &htb lsft S  │  G  │   │    Y    │ &htb lsft H │ &ht lgui A │ &ht lalt E │ &ht lctl I │ &ht ? , │
 //    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────┤   ├─────────┼─────────────┼────────────┼────────────┼────────────┼─────────┤
@@ -116,7 +116,7 @@
 //                           ┌────────────┬────────────┼──────────────┼─────┐   ┌─────────┼─────────────┼────────────┬────────────┐
 //                           │    lgui    │    spc     │ &lq SYM bspc │ tab │   │   ent   │ &lq NUM spc │    rctl    │    rgui    │
 //                           └────────────┴────────────┴──────────────┴─────┘   └─────────┴─────────────┴────────────┴────────────┘
-  &ht GRAVE EQUAL    &kp B         &kp L        &kp D        &kp W              &kp Z         &ht UNDER SINGLE_QUOTE   &kp F               &kp O           &kp U           &kp J          &ht PIPE BACKSLASH
+  &ht GRAVE EQUAL    &kp B         &kp L        &kp D        &kp W              &kp Z         &ht UNDER SINGLE_QUOTE   &kp F               &kp O           &kp U           &kp J          &kp SEMI
   &kp ESC            &ht LCTRL N   &ht LALT R   &ht LGUI T   &htb LSHIFT S      &kp G         &kp Y                    &htb LSHIFT H       &ht LGUI A      &ht LALT E      &ht LCTRL I    &ht QMARK COMMA
   &kp LEFT_BRACKET   &kp Q         &kp X        &kp M        &kp C              &kp V         &kp K                    &kp P               &ht GT PERIOD   &ht DQT MINUS   &ht LT SLASH   &kp RIGHT_BRACKET
                                                              &kp LEFT_BRACKET                                          &kp RIGHT_BRACKET
@@ -132,17 +132,17 @@
 //    ┌─────┬─────┬─────┬─────┬─────┬─────┐   ┌─────┬──────┬──────┬─────┬───┬──────┐
 //    │     │  !  │  @  │  #  │  $  │  %  │   │  ^  │  &   │ kp_* │  (  │ ) │ bspc │
 //    ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼──────┼──────┼─────┼───┼──────┤
-//    │  ~  │     │     │     │  :  │  ;  │   │  -  │  =   │  [   │  ]  │ \ │  :   │
+//    │  ~  │     │     │     │  :  │  ;  │   │  -  │  =   │  \   │  [  │ ] │  :   │
 //    ├─────┼─────┼─────┼─────┼─────┼─────┤   ├─────┼──────┼──────┼─────┼───┼──────┤
-//    │  `  │     │     │     │     │     │   │  _  │  +   │  {   │  }  │ | │  ;   │
+//    │  `  │     │     │     │     │     │   │  _  │  +   │  |   │  {  │ } │  ;   │
 //    └─────┴─────┴─────┴─────┼─────┼─────┘   └─────┼──────┼──────┴─────┴───┴──────┘
 //                            │ end │               │ play │
 //                ┌─────┬─────┼─────┼─────┐   ┌─────┼──────┼──────┬─────┐
 //                │     │     │     │     │   │     │      │      │     │
 //                └─────┴─────┴─────┴─────┘   └─────┴──────┴──────┴─────┘
   &trans      &kp EXCL   &kp AT   &kp HASH   &kp DLLR    &kp PRCNT       &kp CARET   &kp AMPS    &kp KP_MULTIPLY   &kp LPAR   &kp RPAR   &kp BSPC
-  &kp TILDE   &trans     &trans   &trans     &kp COLON   &kp SEMI        &kp MINUS   &kp EQUAL   &kp LBKT          &kp RBKT   &kp BSLH   &kp COLON
-  &kp GRAVE   &trans     &trans   &trans     &trans      &trans          &kp UNDER   &kp PLUS    &kp LBRC          &kp RBRC   &kp PIPE   &kp SEMI
+  &kp TILDE   &trans     &trans   &trans     &kp COLON   &kp SEMI        &kp MINUS   &kp EQUAL   &kp BSLH          &kp LBKT   &kp RBKT   &kp COLON
+  &kp GRAVE   &trans     &trans   &trans     &trans      &trans          &kp UNDER   &kp PLUS    &kp PIPE          &kp LBRC   &kp RBRC   &kp SEMI
                                              &kp END                                 &kp C_PP
                          &trans   &trans     &trans      &trans          &trans      &trans      &trans            &trans
             >;
