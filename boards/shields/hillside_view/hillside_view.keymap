@@ -81,7 +81,7 @@
     behaviors {
         lq: layer_toggle_quick {
             compatible = "zmk,behavior-hold-tap";
-            label = "Layer Toggle Quick";
+            display-name = "Layer Toggle Quick";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <TAPPING_TERM_MS>;
@@ -91,7 +91,7 @@
 
         ht: hold_tap {
             compatible = "zmk,behavior-hold-tap";
-            label = "Hold Tap";
+            display-name = "Hold Tap";
             #binding-cells = <2>;
             flavor = "tap-preferred";
             tapping-term-ms = <200>;
@@ -101,7 +101,7 @@
 
         htb: hold_tap_balanced {
             compatible = "zmk,behavior-hold-tap";
-            label = "Hold Tap Balanced";
+            display-name = "Hold Tap Balanced";
             #binding-cells = <2>;
             flavor = "balanced";
             tapping-term-ms = <200>;
@@ -111,6 +111,7 @@
 
         td0: tap_dance_0 {
             compatible = "zmk,behavior-tap-dance";
+            display-name = "Comma/?/⌘-space Tapdance"
             #binding-cells = <0>;
             tapping-term-ms = <200>;
             bindings = <&ht QMARK COMMA>, <&kp RG(SPACE)>;
@@ -123,22 +124,22 @@
         default_layer {
             display-name = "Default";
             bindings = <
-//    ┌─────────┬────────────┬────────────┬────────────┬──────────────┬─────────────┐   ┌─────────────┬─────────────┬────────────┬────────────┬────────────┬──────┐
-//    │ &ht ` = │     B      │     L      │     D      │      W       │      Z      │   │   &ht _ '   │      F      │     O      │     U      │     J      │  ;   │
-//    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────────────┤   ├─────────────┼─────────────┼────────────┼────────────┼────────────┼──────┤
-//    │   esc   │ &ht lctl N │ &ht lalt R │ &ht lgui T │ &htb lsft S  │ &ht HYPER G │   │ &ht HYPER Y │ &htb lsft H │ &ht lgui A │ &ht lalt E │ &ht lctl I │ &td0 │
-//    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────────────┤   ├─────────────┼─────────────┼────────────┼────────────┼────────────┼──────┤
-//    │    [    │     Q      │     X      │     M      │      C       │      V      │   │      K      │      P      │  &ht > .   │  &ht " -   │  &ht < /   │  ]   │
-//    └─────────┴────────────┴────────────┴────────────┼──────────────┼─────────────┘   └─────────────┼─────────────┼────────────┴────────────┴────────────┴──────┘
-//                                                     │      [       │                               │      ]      │
-//                           ┌────────────┬────────────┼──────────────┼─────────────┐   ┌─────────────┼─────────────┼────────────┬────────────┐
-//                           │    lgui    │    spc     │ &lq SYM bspc │     tab     │   │     ent     │ &lq NUM spc │    rctl    │    rgui    │
-//                           └────────────┴────────────┴──────────────┴─────────────┘   └─────────────┴─────────────┴────────────┴────────────┘
-  &ht GRAVE EQUAL    &kp B         &kp L        &kp D        &kp W              &kp Z             &ht UNDER SINGLE_QUOTE   &kp F               &kp O           &kp U           &kp J          &kp SEMI
-  &kp ESC            &ht LCTRL N   &ht LALT R   &ht LGUI T   &htb LSHIFT S      &ht HYPER G       &ht HYPER Y              &htb LSHIFT H       &ht LGUI A      &ht LALT E      &ht LCTRL I    &td0
-  &kp LEFT_BRACKET   &kp Q         &kp X        &kp M        &kp C              &kp V             &kp K                    &kp P               &ht GT PERIOD   &ht DQT MINUS   &ht LT SLASH   &kp RIGHT_BRACKET
-                                                             &kp LEFT_BRACKET                                              &kp RIGHT_BRACKET
-                                   &kp LGUI     &kp SPACE    &lq SYM BSPC       &kp TAB           &kp ENTER                &lq NUM SPACE       &kp RCTRL       &kp RGUI
+//    ┌─────────┬──────────────────────┬────────────┬────────────┬──────────────┬─────────────┐   ┌─────────────┬─────────────┬────────────┬────────────┬────────────┬──────┐
+//    │ &ht ` = │          B           │     L      │     D      │      W       │      Z      │   │   &ht _ '   │      F      │     O      │     U      │     J      │  ;   │
+//    ├─────────┼──────────────────────┼────────────┼────────────┼──────────────┼─────────────┤   ├─────────────┼─────────────┼────────────┼────────────┼────────────┼──────┤
+//    │   esc   │      &ht lctl N      │ &ht lalt R │ &ht lgui T │ &htb lsft S  │ &ht HYPER G │   │ &ht HYPER Y │ &htb lsft H │ &ht lgui A │ &ht lalt E │ &ht lctl I │ &td0 │
+//    ├─────────┼──────────────────────┼────────────┼────────────┼──────────────┼─────────────┤   ├─────────────┼─────────────┼────────────┼────────────┼────────────┼──────┤
+//    │    [    │ &htb lalt(lctl(V)) Q │     X      │     M      │      C       │      V      │   │      K      │      P      │  &ht > .   │  &ht " -   │  &ht < /   │  ]   │
+//    └─────────┴──────────────────────┴────────────┴────────────┼──────────────┼─────────────┘   └─────────────┼─────────────┼────────────┴────────────┴────────────┴──────┘
+//                                                               │      [       │                               │      ]      │
+//                                     ┌────────────┬────────────┼──────────────┼─────────────┐   ┌─────────────┼─────────────┼────────────┬────────────┐
+//                                     │    lgui    │    spc     │ &lq SYM bspc │     tab     │   │     ent     │ &lq NUM spc │    rctl    │    rgui    │
+//                                     └────────────┴────────────┴──────────────┴─────────────┘   └─────────────┴─────────────┴────────────┴────────────┘
+  &ht GRAVE EQUAL    &kp B              &kp L        &kp D        &kp W              &kp Z             &ht UNDER SINGLE_QUOTE   &kp F               &kp O           &kp U           &kp J          &kp SEMI
+  &kp ESC            &ht LCTRL N        &ht LALT R   &ht LGUI T   &htb LSHIFT S      &ht HYPER G       &ht HYPER Y              &htb LSHIFT H       &ht LGUI A      &ht LALT E      &ht LCTRL I    &td0
+  &kp LEFT_BRACKET   &htb LA(LC(V)) Q   &kp X        &kp M        &kp C              &kp V             &kp K                    &kp P               &ht GT PERIOD   &ht DQT MINUS   &ht LT SLASH   &kp RIGHT_BRACKET
+                                                                  &kp LEFT_BRACKET                                              &kp RIGHT_BRACKET
+                                        &kp LGUI     &kp SPACE    &lq SYM BSPC       &kp TAB           &kp ENTER                &lq NUM SPACE       &kp RCTRL       &kp RGUI
             >;
 
             sensor-bindings = <&inc_dec_kp PG_UP PG_DN &inc_dec_kp C_VOL_UP C_VOL_DN>;
