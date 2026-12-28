@@ -21,6 +21,6 @@
     status = "okay";
 };
 
-&glidepoint_split {
-    status = "disabled";
+&tpad_peripheral_listener {
+    status = "okay";
 };
