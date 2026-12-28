@@ -12,10 +12,7 @@
 #define QUICK_TAP_MS 175
 #define TAPPING_TERM_MS 150
 
-&sk {
-    release-after-ms = <600>;
-    quick-release;
-};
+#define HYPER LC(LA(LS(LGUI)))
 
 / {
     conditional_layers {
@@ -77,7 +74,7 @@
           timeout-ms = <50>;
           require-prior-idle-ms = <125>;
           key-positions = <39 44>;
-          bindings = <&kp RC(RS(N4))>;
+          bindings = <&kp RG(RS(N4))>;
         };
     };
 
@@ -118,18 +115,6 @@
             tapping-term-ms = <200>;
             bindings = <&ht QMARK COMMA>, <&kp RG(SPACE)>;
         };
-
-           hyper: hyper {
-        compatible = "zmk,behavior-macro";
-        label = "HYPER";
-        #binding-cells = <0>;
-        wait-ms = <30>;
-        tap-ms = <30>;
-        bindings
-            = <&macro_press &kp LCTRL &macro_press &kp LALT &macro_press &kp LGUI &macro_press &kp LSHIFT>
-            , <&macro_pause_for_release>
-            , <&macro_release &kp LSHIFT &macro_release &kp LGUI &macro_release &kp LALT &macro_release &kp LCTRL>;
-    };
     };
 
     keymap {
@@ -141,7 +126,7 @@
 //    ┌─────────┬────────────┬────────────┬────────────┬──────────────┬─────────────┐   ┌─────────────┬─────────────┬────────────┬────────────┬────────────┬──────┐
 //    │ &ht ` = │     B      │     L      │     D      │      W       │      Z      │   │   &ht _ '   │      F      │     O      │     U      │     J      │  ;   │
 //    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────────────┤   ├─────────────┼─────────────┼────────────┼────────────┼────────────┼──────┤
-//    │   esc   │ &ht lctl N │ &ht lalt R │ &ht lgui T │ &htb lsft S  │ &ht hyper G │   │ &ht hyper Y │ &htb lsft H │ &ht lgui A │ &ht lalt E │ &ht lctl I │ &td0 │
+//    │   esc   │ &ht lctl N │ &ht lalt R │ &ht lgui T │ &htb lsft S  │ &ht HYPER G │   │ &ht HYPER Y │ &htb lsft H │ &ht lgui A │ &ht lalt E │ &ht lctl I │ &td0 │
 //    ├─────────┼────────────┼────────────┼────────────┼──────────────┼─────────────┤   ├─────────────┼─────────────┼────────────┼────────────┼────────────┼──────┤
 //    │    [    │     Q      │     X      │     M      │      C       │      V      │   │      K      │      P      │  &ht > .   │  &ht " -   │  &ht < /   │  ]   │
 //    └─────────┴────────────┴────────────┴────────────┼──────────────┼─────────────┘   └─────────────┼─────────────┼────────────┴────────────┴────────────┴──────┘
@@ -150,7 +135,7 @@
 //                           │    lgui    │    spc     │ &lq SYM bspc │     tab     │   │     ent     │ &lq NUM spc │    rctl    │    rgui    │
 //                           └────────────┴────────────┴──────────────┴─────────────┘   └─────────────┴─────────────┴────────────┴────────────┘
   &ht GRAVE EQUAL    &kp B         &kp L        &kp D        &kp W              &kp Z             &ht UNDER SINGLE_QUOTE   &kp F               &kp O           &kp U           &kp J          &kp SEMI
-  &kp ESC            &ht LCTRL N   &ht LALT R   &ht LGUI T   &htb LSHIFT S      &ht hyper G       &ht hyper Y              &htb LSHIFT H       &ht LGUI A      &ht LALT E      &ht LCTRL I    &td0
+  &kp ESC            &ht LCTRL N   &ht LALT R   &ht LGUI T   &htb LSHIFT S      &ht HYPER G       &ht HYPER Y              &htb LSHIFT H       &ht LGUI A      &ht LALT E      &ht LCTRL I    &td0
   &kp LEFT_BRACKET   &kp Q         &kp X        &kp M        &kp C              &kp V             &kp K                    &kp P               &ht GT PERIOD   &ht DQT MINUS   &ht LT SLASH   &kp RIGHT_BRACKET
                                                              &kp LEFT_BRACKET                                              &kp RIGHT_BRACKET
                                    &kp LGUI     &kp SPACE    &lq SYM BSPC       &kp TAB           &kp ENTER                &lq NUM SPACE       &kp RCTRL       &kp RGUI
