@@ -4,6 +4,7 @@
  * SPDX-License-Identifier: MIT
  */
 
+#include <input/processors.dtsi>
 #include "hillside_view.dtsi"
 
 &kscan0  {
@@ -23,4 +24,5 @@
 
 &tpad_peripheral_listener {
     status = "okay";
+    input-processors = <&zip_xy_scaler 4 1>;
 };
