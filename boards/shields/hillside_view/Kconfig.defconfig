@@ -23,6 +23,9 @@ config ZMK_DISPLAY
 config I2C
   default y
 
+config ZMK_POINTING
+  default y
+
 if ZMK_DISPLAY
 
 config ZMK_DISPLAY_BLANK_ON_IDLE
