@@ -161,7 +161,7 @@ hmr: hrm_right {
 //    ┌─────────┬─────────────────────┬─────────────┬─────────────┬──────────────┬──────────────┐   ┌──────────────┬─────────────┬─────────────┬─────────────┬─────────────┬──────┐
 //    │ &ht ` = │          B          │      L      │      D      │      W       │      Z       │   │   &ht _ '    │      F      │      O      │      U      │      J      │  ;   │
 //    ├─────────┼─────────────────────┼─────────────┼─────────────┼──────────────┼──────────────┤   ├──────────────┼─────────────┼─────────────┼─────────────┼─────────────┼──────┤
-//    │   esc   │     &htl lctl N     │ &htl lalt R │ &htl lgui T │ &htbl lsft S │ &htl HYPER G │   │ &htr HYPER Y │ &htr lsft H │ &htr lgui A │ &htr lalt E │ &htr lctl I │ &td0 │
+//    │   esc   │     &hml lctl N     │ &hml lalt R │ &hml lgui T │ &hml lsft S  │ &hml HYPER G │   │ &hmr HYPER Y │ &hmr lsft H │ &hmr lgui A │ &hmr lalt E │ &hmr lctl I │ &td0 │
 //    ├─────────┼─────────────────────┼─────────────┼─────────────┼──────────────┼──────────────┤   ├──────────────┼─────────────┼─────────────┼─────────────┼─────────────┼──────┤
 //    │    [    │ &ht lalt(lctl(V)) Q │      X      │      M      │      C       │      V       │   │      K       │      P      │   &ht > .   │   &ht " -   │   &ht < /   │  ]   │
 //    └─────────┴─────────────────────┴─────────────┴─────────────┼──────────────┼──────────────┘   └──────────────┼─────────────┼─────────────┴─────────────┴─────────────┴──────┘
@@ -170,7 +170,7 @@ hmr: hrm_right {
 //                                    │    lgui     │     spc     │ &lq SYM bspc │     tab      │   │     ent      │ &lq NUM spc │    rctl     │    rgui     │
 //                                    └─────────────┴─────────────┴──────────────┴──────────────┘   └──────────────┴─────────────┴─────────────┴─────────────┘
   &ht GRAVE EQUAL    &kp B             &kp L         &kp D         &kp W              &kp Z              &ht UNDER SINGLE_QUOTE   &kp F               &kp O           &kp U           &kp J          &kp SEMI
-  &kp ESC            &htl LCTRL N      &htl LALT R   &htl LGUI T   &htbl LSHIFT S     &htl HYPER G       &htr HYPER Y             &htr LSHIFT H       &htr LGUI A     &htr LALT E     &htr LCTRL I   &td0
+  &kp ESC            &hml LCTRL N      &hml LALT R   &hml LGUI T   &hml LSHIFT S      &hml HYPER G       &hmr HYPER Y             &hmr LSHIFT H       &hmr LGUI A     &hmr LALT E     &hmr LCTRL I   &td0
   &kp LEFT_BRACKET   &ht LA(LC(V)) Q   &kp X         &kp M         &kp C              &kp V              &kp K                    &kp P               &ht GT PERIOD   &ht DQT MINUS   &ht LT SLASH   &kp RIGHT_BRACKET
                                                                    &kp LEFT_BRACKET                                               &kp RIGHT_BRACKET
                                        &kp LGUI      &kp SPACE     &lq SYM BSPC       &kp TAB            &kp ENTER                &lq NUM SPACE       &kp RCTRL       &kp RGUI
