@@ -144,6 +144,19 @@ hmlc: hrm_left_ctrl {
     bindings = <&kp>, <&kp>;
 };
 
+hmls: hrm_left_shift {
+    compatible = "zmk,behavior-hold-tap";
+    display-name = "HRM L Sft";
+    #binding-cells = <2>;
+    flavor = "balanced";
+    tapping-term-ms = <215>;
+    quick-tap-ms = <175>;
+    require-prior-idle-ms = <100>;
+    hold-trigger-key-positions = <KEYS_R 12 13 14 15 16 17 41>;
+    hold-trigger-on-release;
+    bindings = <&kp>, <&kp>;
+};
+
 hmr: hrm_right {
     compatible = "zmk,behavior-hold-tap";
     display-name = "HRM R";
@@ -157,7 +170,20 @@ hmr: hrm_right {
     bindings = <&kp>, <&kp>;
 };
 
-        htb: hold_tap_balanced {
+hmrs: hrm_right_shift {
+    compatible = "zmk,behavior-hold-tap";
+    display-name = "HRM R Sft";
+    #binding-cells = <2>;
+    flavor = "balanced";
+    tapping-term-ms = <215>;
+    quick-tap-ms = <175>;
+    require-prior-idle-ms = <100>;
+    hold-trigger-key-positions = <KEYS_L 18 19 20 21 22 23 42 43>;
+    hold-trigger-on-release;
+    bindings = <&kp>, <&kp>;
+};
+
+htb: hold_tap_balanced {
             compatible = "zmk,behavior-hold-tap";
             display-name = "Hold Tap Balanced";
             #binding-cells = <2>;
@@ -185,7 +211,7 @@ hmr: hrm_right {
 //    ┌─────────┬─────────────────────┬─────────────┬─────────────┬──────────────┬──────────────┐   ┌──────────────┬──────────────┬─────────────┬─────────────┬─────────────┬──────┐
 //    │ &ht ` = │          B          │      L      │      D      │      W       │      Z       │   │   &ht _ '    │      F       │      O      │      U      │      J      │  ;   │
 //    ├─────────┼─────────────────────┼─────────────┼─────────────┼──────────────┼──────────────┤   ├──────────────┼──────────────┼─────────────┼─────────────┼─────────────┼──────┤
-//    │   esc   │    &hmlc lctl N     │ &hml lalt R │ &hml lgui T │ &hml lsft S  │ &hml HYPER G │   │ &hmr HYPER Y │ &hmr lsft H  │ &hmr lgui A │ &hmr lalt E │ &hmr lctl I │ &td0 │
+//    │   esc   │    &hmlc lctl N     │ &hml lalt R │ &hml lgui T │ &hmls lsft S │ &hml HYPER G │   │ &hmr HYPER Y │ &hmrs lsft H │ &hmr lgui A │ &hmr lalt E │ &hmr lctl I │ &td0 │
 //    ├─────────┼─────────────────────┼─────────────┼─────────────┼──────────────┼──────────────┤   ├──────────────┼──────────────┼─────────────┼─────────────┼─────────────┼──────┤
 //    │    [    │ &ht lalt(lctl(V)) Q │      X      │      M      │      C       │      V       │   │      K       │      P       │   &ht > .   │   &ht " -   │   &ht < /   │  ]   │
 //    └─────────┴─────────────────────┴─────────────┴─────────────┼──────────────┼──────────────┘   └──────────────┼──────────────┼─────────────┴─────────────┴─────────────┴──────┘
@@ -194,7 +220,7 @@ hmr: hrm_right {
 //                                    │    lgui     │     spc     │ &lq SYM bspc │     tab      │   │     ent      │ &lqs NUM spc │    rctl     │    rgui     │
 //                                    └─────────────┴─────────────┴──────────────┴──────────────┘   └──────────────┴──────────────┴─────────────┴─────────────┘
   &ht GRAVE EQUAL    &kp B             &kp L         &kp D         &kp W              &kp Z              &ht UNDER SINGLE_QUOTE   &kp F               &kp O           &kp U           &kp J          &kp SEMI
-  &kp ESC            &hmlc LCTRL N     &hml LALT R   &hml LGUI T   &hml LSHIFT S      &hml HYPER G       &hmr HYPER Y             &hmr LSHIFT H       &hmr LGUI A     &hmr LALT E     &hmr LCTRL I   &td0
+  &kp ESC            &hmlc LCTRL N     &hml LALT R   &hml LGUI T   &hmls LSHIFT S     &hml HYPER G       &hmr HYPER Y             &hmrs LSHIFT H      &hmr LGUI A     &hmr LALT E     &hmr LCTRL I   &td0
   &kp LEFT_BRACKET   &ht LA(LC(V)) Q   &kp X         &kp M         &kp C              &kp V              &kp K                    &kp P               &ht GT PERIOD   &ht DQT MINUS   &ht LT SLASH   &kp RIGHT_BRACKET
                                                                    &kp LEFT_BRACKET                                               &kp RIGHT_BRACKET
                                        &kp LGUI      &kp SPACE     &lq SYM BSPC       &kp TAB            &kp ENTER                &lqs NUM SPACE      &kp RCTRL       &kp RGUI
