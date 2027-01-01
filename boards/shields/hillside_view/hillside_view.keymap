@@ -9,8 +9,12 @@
 #define SYM 1
 #define NUM 2
 #define ADJ 3
+
+/* Timings */
 #define QUICK_TAP_MS 215
 #define TAPPING_TERM_MS 215
+#define REQ_PRIOR_IDLE_MS 125
+#define TIMEOUT_MS 50
 
 #define HYPER LC(LA(LS(LGUI)))
 
@@ -36,45 +40,45 @@
     compatible = "zmk,combos";
 
     caps {
-      timeout-ms = <50>;
-      require-prior-idle-ms = <125>;
+      timeout-ms = <TIMEOUT_MS>;
+      require-prior-idle-ms = <REQ_PRIOR_IDLE_MS>;
       key-positions = <17 18>;  // G and Y
       bindings = <&caps_word>;
       layers = <DEF>;
     };
 
     enter {
-      timeout-ms = <50>;
-      require-prior-idle-ms = <125>;
+      timeout-ms = <TIMEOUT_MS>;
+      require-prior-idle-ms = <REQ_PRIOR_IDLE_MS>;
       key-positions = <7 8>; // F and O
       bindings = <&kp ENTER>;
       layers = <DEF>;
     };
 
     cut {
-      timeout-ms = <50>;
-      require-prior-idle-ms = <125>;
+      timeout-ms = <TIMEOUT_MS>;
+      require-prior-idle-ms = <REQ_PRIOR_IDLE_MS>;
       key-positions = <2 14>; // L and R
       bindings = <&kp LG(X)>;
     };
 
     copy {
-      timeout-ms = <50>;
-      require-prior-idle-ms = <125>;
+      timeout-ms = <TIMEOUT_MS>;
+      require-prior-idle-ms = <REQ_PRIOR_IDLE_MS>;
       key-positions = <3 15>; // D and T
       bindings = <&kp LG(C)>;
     };
 
     paste {
-      timeout-ms = <50>;
-      require-prior-idle-ms = <125>;
+      timeout-ms = <TIMEOUT_MS>;
+      require-prior-idle-ms = <REQ_PRIOR_IDLE_MS>;
       key-positions = <4 16>; // W and S
       bindings = <&kp LG(V)>;
     };
 
     lock {
-      timeout-ms = <50>;
-      require-prior-idle-ms = <125>;
+      timeout-ms = <TIMEOUT_MS>;
+      require-prior-idle-ms = <REQ_PRIOR_IDLE_MS>;
       key-positions = <7 8 9 10>; // F, O, U, and J
       bindings = <&kp RC(RG(Q))>;
       layers = <DEF>;
@@ -82,8 +86,8 @@
 
     screenshot {
       display-name = "Screenshot";
-      timeout-ms = <50>;
-      require-prior-idle-ms = <125>;
+      timeout-ms = <TIMEOUT_MS>;
+      require-prior-idle-ms = <REQ_PRIOR_IDLE_MS>;
       key-positions = <39 44>;
       bindings = <&kp RG(RA(RC(N4)))>;
       layers = <DEF>;
@@ -117,7 +121,7 @@
       display-name = "Hold Tap";
       #binding-cells = <2>;
       flavor = "tap-preferred";
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       quick-tap-ms = <175>;
       bindings = <&kp>, <&kp>;
     };
@@ -192,7 +196,7 @@
       display-name = "Hold Tap Balanced";
       #binding-cells = <2>;
       flavor = "balanced";
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       quick-tap-ms = <175>;
       bindings = <&kp>, <&kp>;
     };
@@ -201,57 +205,57 @@
       compatible = "zmk,behavior-tap-dance";
       display-name = "Comma/?/Cmd-Space Tapdance";
       #binding-cells = <0>;
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       bindings = <&ht QMARK COMMA>, <&kp RG(SPACE)>;
     };
 
     ZMK_BEHAVIOR(tdf1, tap_dance,
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       bindings = <&kp F1>, <&kp F11>;
       )
 
     ZMK_BEHAVIOR(tdf2, tap_dance,
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       bindings = <&kp F2>, <&kp F12>;
       )
 
     ZMK_BEHAVIOR(tdf3, tap_dance,
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       bindings = <&kp F3>, <&kp F13>;
       )
 
     ZMK_BEHAVIOR(tdf4, tap_dance,
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       bindings = <&kp F4>, <&kp F14>;
       )
 
     ZMK_BEHAVIOR(tdf5, tap_dance,
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       bindings = <&kp F5>, <&kp F15>;
       )
 
     ZMK_BEHAVIOR(tdf6, tap_dance,
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       bindings = <&kp F6>, <&kp F16>;
       )
 
     ZMK_BEHAVIOR(tdf7, tap_dance,
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       bindings = <&kp F7>, <&kp F17>;
       )
 
     ZMK_BEHAVIOR(tdf8, tap_dance,
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       bindings = <&kp F8>, <&kp F18>;
       )
 
     ZMK_BEHAVIOR(tdf9, tap_dance,
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       bindings = <&kp F9>, <&kp F19>;
       )
 
     ZMK_BEHAVIOR(tdf10, tap_dance,
-      tapping-term-ms = <200>;
+      tapping-term-ms = <TAPPING_TERM_MS>;
       bindings = <&kp F10>, <&kp F20>;
       )
 
@@ -259,7 +263,7 @@
     /*   compatible = "zmk,behavior-tap-dance"; */
     /*   display-name = "F1/F11 Tapdance"; */
     /*   #binding-cells = <0>; */
-    /*   tapping-term-ms = <200>; */
+    /*   tapping-term-ms = <TAPPING_TERM_MS>; */
     /*   bindings = <&kp F1>, <&kp F11>; */
     /* }; */
     /**/
@@ -267,7 +271,7 @@
     /*   compatible = "zmk,behavior-tap-dance"; */
     /*   display-name = "F2/F12 Tapdance"; */
     /*   #binding-cells = <0>; */
-    /*   tapping-term-ms = <200>; */
+    /*   tapping-term-ms = <TAPPING_TERM_MS>; */
     /*   bindings = <&kp F2>, <&kp F12>; */
     /* }; */
   };
