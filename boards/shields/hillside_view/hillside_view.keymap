@@ -21,6 +21,16 @@
 #define KEYS_L 0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 38 39 40 41
 #define KEYS_R 6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 37 42 43 44 45
 
+/* Tap dance template: tap = lo, double tap = hi. Creates &name. */
+#define TD_FN(name, lo, hi)                    \
+  name: name##_td {                            \
+    compatible = "zmk,behavior-tap-dance";     \
+    display-name = #name;                      \
+    #binding-cells = <0>;                      \
+    tapping-term-ms = <TAPPING_TERM_MS>;       \
+    bindings = <&kp lo>, <&kp hi>;             \
+  };
+
 &kscan0 {
   debounce-press-ms = <10>;
   debounce-release-ms = <20>;
@@ -209,71 +219,16 @@
       bindings = <&ht QMARK COMMA>, <&kp RG(SPACE)>;
     };
 
-    ZMK_BEHAVIOR(tdf1, tap_dance,
-      tapping-term-ms = <TAPPING_TERM_MS>;
-      bindings = <&kp F1>, <&kp F11>;
-      )
-
-    ZMK_BEHAVIOR(tdf2, tap_dance,
-      tapping-term-ms = <TAPPING_TERM_MS>;
-      bindings = <&kp F2>, <&kp F12>;
-      )
-
-    ZMK_BEHAVIOR(tdf3, tap_dance,
-      tapping-term-ms = <TAPPING_TERM_MS>;
-      bindings = <&kp F3>, <&kp F13>;
-      )
-
-    ZMK_BEHAVIOR(tdf4, tap_dance,
-      tapping-term-ms = <TAPPING_TERM_MS>;
-      bindings = <&kp F4>, <&kp F14>;
-      )
-
-    ZMK_BEHAVIOR(tdf5, tap_dance,
-      tapping-term-ms = <TAPPING_TERM_MS>;
-      bindings = <&kp F5>, <&kp F15>;
-      )
-
-    ZMK_BEHAVIOR(tdf6, tap_dance,
-      tapping-term-ms = <TAPPING_TERM_MS>;
-      bindings = <&kp F6>, <&kp F16>;
-      )
-
-    ZMK_BEHAVIOR(tdf7, tap_dance,
-      tapping-term-ms = <TAPPING_TERM_MS>;
-      bindings = <&kp F7>, <&kp F17>;
-      )
-
-    ZMK_BEHAVIOR(tdf8, tap_dance,
-      tapping-term-ms = <TAPPING_TERM_MS>;
-      bindings = <&kp F8>, <&kp F18>;
-      )
-
-    ZMK_BEHAVIOR(tdf9, tap_dance,
-      tapping-term-ms = <TAPPING_TERM_MS>;
-      bindings = <&kp F9>, <&kp F19>;
-      )
-
-    ZMK_BEHAVIOR(tdf10, tap_dance,
-      tapping-term-ms = <TAPPING_TERM_MS>;
-      bindings = <&kp F10>, <&kp F20>;
-      )
-
-    /* tdf1: tap_dance_f1 { */
-    /*   compatible = "zmk,behavior-tap-dance"; */
-    /*   display-name = "F1/F11 Tapdance"; */
-    /*   #binding-cells = <0>; */
-    /*   tapping-term-ms = <TAPPING_TERM_MS>; */
-    /*   bindings = <&kp F1>, <&kp F11>; */
-    /* }; */
-    /**/
-    /* tdf2: tap_dance_f2 { */
-    /*   compatible = "zmk,behavior-tap-dance"; */
-    /*   display-name = "F2/F12 Tapdance"; */
-    /*   #binding-cells = <0>; */
-    /*   tapping-term-ms = <TAPPING_TERM_MS>; */
-    /*   bindings = <&kp F2>, <&kp F12>; */
-    /* }; */
+    TD_FN(tdf1,  F1,  F11)
+    TD_FN(tdf2,  F2,  F12)
+    TD_FN(tdf3,  F3,  F13)
+    TD_FN(tdf4,  F4,  F14)
+    TD_FN(tdf5,  F5,  F15)
+    TD_FN(tdf6,  F6,  F16)
+    TD_FN(tdf7,  F7,  F17)
+    TD_FN(tdf8,  F8,  F18)
+    TD_FN(tdf9,  F9,  F19)
+    TD_FN(tdf10, F10, F20)
   };
 
   keymap {
