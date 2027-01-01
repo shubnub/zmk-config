@@ -25,7 +25,6 @@
 #define TD_FN(name, lo, hi)                    \
   name: name##_td {                            \
     compatible = "zmk,behavior-tap-dance";     \
-    display-name = #name;                      \
     #binding-cells = <0>;                      \
     tapping-term-ms = <TAPPING_TERM_MS>;       \
     bindings = <&kp lo>, <&kp hi>;             \
