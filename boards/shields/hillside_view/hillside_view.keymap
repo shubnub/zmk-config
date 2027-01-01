@@ -94,7 +94,6 @@
     };
 
     screenshot {
-      display-name = "Screenshot";
       timeout-ms = <TIMEOUT_MS>;
       require-prior-idle-ms = <REQ_PRIOR_IDLE_MS>;
       key-positions = <39 44>;
