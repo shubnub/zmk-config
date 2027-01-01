@@ -207,6 +207,7 @@ htb: hold_tap_balanced {
 
         default_layer {
             display-name = "Default";
+            // dts-format off
             bindings = <
 //    ┌─────────┬─────────────────────┬─────────────┬─────────────┬──────────────┬──────────────┐   ┌──────────────┬──────────────┬─────────────┬─────────────┬─────────────┬──────┐
 //    │ &ht ` = │          B          │      L      │      D      │      W       │      Z       │   │   &ht _ '    │      F       │      O      │      U      │      J      │  ;   │
@@ -225,12 +226,14 @@ htb: hold_tap_balanced {
                                                                    &kp LEFT_BRACKET                                               &kp RIGHT_BRACKET
                                        &kp LGUI      &kp SPACE     &lq SYM BSPC       &kp TAB            &kp ENTER                &lqs NUM SPACE      &kp RCTRL       &kp RGUI
             >;
+            // dts-format on
 
             sensor-bindings = <&inc_dec_kp PG_UP PG_DN &inc_dec_kp C_VOL_UP C_VOL_DN>;
         };
 
         sym_layer {
             display-name = "Symbols";
+            // dts-format off
             bindings = <
 //    ┌─────┬─────┬─────┬─────┬─────┬─────┐   ┌─────┬──────┬──────┬─────┬───┬──────┐
 //    │     │  !  │  @  │  #  │  $  │  %  │   │  ^  │  &   │ kp_* │  (  │ ) │ bspc │
@@ -249,12 +252,14 @@ htb: hold_tap_balanced {
                                              &kp END                                 &kp C_PP
                          &trans   &trans     &trans      &trans          &trans      &trans      &trans            &trans
             >;
+            // dts-format on
 
             sensor-bindings = <&inc_dec_kp UP DOWN &inc_dec_kp C_NEXT C_PREV>;
         };
 
         num_layer {
             display-name = "Numbers";
+            // dts-format off
             bindings = <
 //    ┌─────┬──────────┬─────┬─────┬─────┬──────────┐   ┌──────────┬─────────────────┬───────────┬──────┬───────────┬─────┐
 //    │ tab │ &ht f1 1 │  1  │  2  │  3  │ &ht f5 5 │   │ &ht f6 6 │    &ht f7 7     │    up     │ end  │ &ht f10 0 │     │
@@ -273,12 +278,14 @@ htb: hold_tap_balanced {
                                            &trans                               &trans
                          &trans   &trans   &trans   &trans          &trans      &trans            &trans        &trans
             >;
+            // dts-format on
 
             sensor-bindings = <&inc_dec_kp HOME END &inc_dec_kp C_NEXT C_PREV>;
         };
 
         adj_layer {
             display-name = "Adjust";
+            // dts-format off
             bindings = <
 //    ┌────────────┬──────────┬──────────┬──────────┬──────────┬──────────┐   ┌────────────────┬──────┬──────┬──────┬──────┬────────────┐
 //    │    boot    │          │          │          │          │          │   │    out_ tog    │      │      │      │      │    boot    │
@@ -297,6 +304,7 @@ htb: hold_tap_balanced {
                                                              &trans                                             &trans
                                &trans         &trans         &trans         &trans             &trans           &trans     &trans       &trans
             >;
+            // dts-format on
 
             // F15 and F14 are brightness controls for macOS
 
