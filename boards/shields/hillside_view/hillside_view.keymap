@@ -91,22 +91,22 @@
             compatible = "zmk,behavior-hold-tap";
             display-name = "Layer Toggle Quick";
             #binding-cells = <2>;
-            flavor = "tap-preferred";
+            flavor = "balanced";
             tapping-term-ms = <TAPPING_TERM_MS>;
             quick-tap-ms = <QUICK_TAP_MS>;
             bindings = <&mo>, <&kp>;
         };
 
-        lqs: layer_toggle_quick {
+        lqs: layer_toggle_space {
             compatible = "zmk,behavior-hold-tap";
             display-name = "Layer Toggle Quick Space";
             #binding-cells = <2>;
-            flavor = "tap-preferred";
+            flavor = "balanced";
             tapping-term-ms = <TAPPING_TERM_MS>;
             quick-tap-ms = <QUICK_TAP_MS>;
             require-prior-idle-ms = <100>;
             bindings = <&mo>, <&kp>;
-        }
+        };
 
         ht: hold_tap {
             compatible = "zmk,behavior-hold-tap";
